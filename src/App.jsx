@@ -1,16 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, ExternalLink, Code, ChevronDown, Menu, X, Star, Zap, Database, Brain } from 'lucide-react';
-import projectImg from "./assets/cgr.png";
-import projectImg2 from "./assets/footwear site.png";
-import projectImg3 from "./assets/sentiment.png";
-import profilePhoto from "./assets/jazz.jpg";
-import projectImg5 from "./assets/chatbot.png";
-import projectImg6 from "./assets/drowsiness.png";
+import { Github, Linkedin, Mail, ExternalLink, Code, ChevronDown, Menu, X, Zap, Database, Brain, Briefcase, GraduationCap, Award, MessageCircle, ZoomIn } from 'lucide-react';
+import cert1 from './assets/IMG_20260723_153532_1.jpg.jpeg';
+import cert2 from './assets/IMG_20260723_153544_1.jpg.jpeg';
+import cert3 from './assets/Screenshot 2026-07-23 160929.png';
+import cert4 from './assets/Screenshot 2026-07-23 161106.png';
+import cert5 from './assets/Screenshot 2026-07-23 161128.png';
+
 
 const Portfolio = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [lightboxImg, setLightboxImg] = useState(null);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -18,8 +19,8 @@ const Portfolio = () => {
     };
 
     const handleScroll = () => {
-      const sections = ['hero', 'projects', 'about', 'contact'];
-      const scrollPosition = window.scrollY + 100;
+      const sections = ['hero', 'about', 'experience', 'certifications', 'projects', 'contact'];
+      const scrollPosition = window.scrollY + 120; // Adjusted for navbar offset
 
       sections.forEach(section => {
         const element = document.getElementById(section);
@@ -46,20 +47,48 @@ const Portfolio = () => {
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      const offset = 76; // Navbar height
+      const bodyRect = document.body.getBoundingClientRect().top;
+      const elementRect = element.getBoundingClientRect().top;
+      const elementPosition = elementRect - bodyRect;
+      const offsetPosition = elementPosition - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
     }
     setIsMenuOpen(false);
   };
 
+  const skillCategories = [
+    {
+      title: 'AI & Data Science',
+      icon: Brain,
+      skills: ['Machine Learning', 'NLP', 'OpenCV', 'Pandas', 'Power BI']
+    },
+    {
+      title: 'Frontend & Backend',
+      icon: Code,
+      skills: ['React.js (Vite)', 'JavaScript', 'HTML & CSS', 'Flask']
+    },
+    {
+      title: 'Core Tools',
+      icon: Database,
+      skills: ['Python', 'SQL', 'Git/GitHub', 'LLMs/Prompting']
+    }
+  ];
+
   return (
     <div className="portfolio">
-      {/* Animated background particles */}
+      {/* Dynamic Background */}
+      <div className="bg-grid"></div>
       <div className="bg-particles">
         <div
           className="particle particle-1"
           style={{
-            left: mousePosition.x - 192,
-            top: mousePosition.y - 192,
+            left: mousePosition.x - 225,
+            top: mousePosition.y - 225,
           }}
         />
         <div className="particle particle-2" />
@@ -70,10 +99,12 @@ const Portfolio = () => {
       <nav className="navbar">
         <div className="nav-container">
           <div className="nav-content">
-            <div className="logo"></div>
+            <div className="logo" onClick={() => scrollToSection('hero')}>
+              <span className="logo-dot"></span>
+            </div>
 
             <div className="nav-links desktop-nav">
-              {['hero', 'projects', 'about', 'contact'].map((item) => (
+              {['hero', 'about', 'experience', 'certifications', 'projects', 'contact'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
@@ -87,8 +118,9 @@ const Portfolio = () => {
             <button
               className="mobile-menu-btn"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle menu"
             >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
@@ -97,11 +129,11 @@ const Portfolio = () => {
         {isMenuOpen && (
           <div className="mobile-menu">
             <div className="mobile-nav-links">
-              {['hero', 'projects', 'about', 'contact'].map((item) => (
+              {['hero', 'about', 'experience', 'certifications', 'projects', 'contact'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
-                  className="mobile-nav-link"
+                  className={`mobile-nav-link ${activeSection === item ? 'active' : ''}`}
                 >
                   {item === 'hero' ? 'Home' : item.charAt(0).toUpperCase() + item.slice(1)}
                 </button>
@@ -118,13 +150,21 @@ const Portfolio = () => {
             {/* Left Profile Image */}
             <div className="hero-profile-left">
               <div className="profile-image-container">
+                <div className="profile-glow" />
                 <div className="profile-ring-large">
-                  <div className="profile-inner-large">
-                    {/* Replace the src below with your actual profile image */}
+                  <div className="profile-inner-large" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'visible' }}>
                     <img
-                      src={profilePhoto}
-                      alt="Jaaseem Ahamed"
-                      className="profile-photo"
+                      src="/ai-chip-profile.png"
+                      alt="AI Chip Profile"
+                      className="profile-chip-img"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'contain',
+                        borderRadius: '0',
+                        filter: 'brightness(1.1) saturate(1.2)',
+                        display: 'block',
+                      }}
                     />
                   </div>
                 </div>
@@ -133,28 +173,24 @@ const Portfolio = () => {
 
             {/* Right Content */}
             <div className="hero-content">
-              <h1 className="hero-title">
-                <span className="greeting">Hi, I'm</span>
-                <span className="name">JAASEEM AHAMED.M.Y</span>
-              </h1>
+              <span className="greeting">Hi, I'm</span>
+              <h1 className="name">JAASEEM AHAMED.M.Y</h1>
 
               <div className="role-badges">
                 {[
-                  { icon: Code, text: 'Developer' },
-                  { icon: Zap, text: 'Problem Solver' },
-                  { icon: Database, text: 'Data Analyst' },
-                  { icon: Brain, text: 'AI Engineer' }
+                  { icon: Code, text: 'Software Engineer' },
+                  { icon: Brain, text: 'AI/ML Engineer' },
+                  { icon: Database, text: 'Data Scientist' }
                 ].map((item, index) => (
                   <div key={index} className="role-badge">
-                    <item.icon size={20} />
+                    <item.icon size={14} />
                     <span>{item.text}</span>
                   </div>
                 ))}
               </div>
 
               <p className="hero-description">
-                Passionate AI & Data Science student turning intelligent systems into real-world solutions.
-                Specializing in machine learning, data-driven insights, and innovative web applications.
+                AI & Data Science professional with a strong foundation in machine learning and full-stack development. I architect scalable applications and data-driven solutions to solve complex real-world problems.
               </p>
 
               <div className="hero-actions">
@@ -163,93 +199,241 @@ const Portfolio = () => {
                   className="cta-button"
                 >
                   View My Work
-                  <ChevronDown size={20} />
+                  <ChevronDown size={16} />
                 </button>
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cta-button secondary"
+                  style={{ background: 'transparent', border: '1px solid rgba(99, 102, 241, 0.5)', color: 'var(--text-primary)' }}
+                >
+                  Resume / CV
+                </a>
               </div>
             </div>
           </div>
 
-          <div className="scroll-indicator">
-            <ChevronDown size={32} />
-          </div>
+
         </div>
       </section>
+
+      {/* About Section */}
       <section id="about" className="about-section">
         <div className="container">
           <h2 className="section-title">About Me</h2>
+          <p className="section-subtitle">Bridging the gap between theoretical research and analytical software engineering</p>
 
           <div className="about-grid">
             <div className="about-content">
               <p className="about-text">
-                I'm Jaseem Ahamed, an Artificial Intelligence and Data Science student passionate about
-                turning data and intelligent systems into real-world solutions. My interests span machine
-                learning, deep learning, forecasting, data-driven decision-making, and AI-powered applications.
+                As an Artificial Intelligence and Data Science professional, I specialize in architecting intelligent systems and translating complex data into actionable insights. My technical expertise spans machine learning, natural language processing, and modern web technologies.
               </p>
               <p className="about-text">
-                I build projects that apply these concepts in practice, including custom hotel booking
-                websites, e-commerce platforms, and AI-driven automation tools. I bridge the gap between
-                research and everyday problem-solving through data visualization and interactive applications.
+                I have a proven track record of delivering end-to-end solutions—from developing AI-powered automation tools to engineering scalable full-stack applications. I am driven by the opportunity to leverage my analytical skills and software engineering background in a dynamic, high-impact environment.
               </p>
             </div>
 
             <div className="skills-card">
-              <h3 className="skills-title">Tech Stack</h3>
-              <div className="skills-grid">
-                {[
-                  'JavaScript', 'HTML', 'CSS', 'Python',
-                  'Java', 'React', 'Node.js', 'AI/ML'
-                ].map((skill) => (
-                  <div key={skill} className="skill-item">
-                    <div className="skill-dot"></div>
-                    <span>{skill}</span>
+              {skillCategories.map((cat, index) => (
+                <div key={index} className="skills-category-group">
+                  <h3 className="skills-category-title">
+                    <cat.icon size={16} />
+                    {cat.title}
+                  </h3>
+                  <div className="skills-flex-wrap">
+                    {cat.skills.map((skill) => (
+                      <div key={skill} className="skill-tag-chip">
+                        <div className="skill-tag-chip-dot" />
+                        <span>{skill}</span>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className="experience-section">
+        <div className="container">
+          <h2 className="section-title">Experience & Education</h2>
+          <p className="section-subtitle">My professional journey, academic background, and certifications</p>
+          
+          <div className="experience-grid">
+            {/* Experience Column */}
+            <div className="timeline-column">
+              <h3 className="timeline-header">
+                <Briefcase size={20} style={{ color: 'var(--accent-secondary)' }} />
+                Work Experience
+              </h3>
+              <div className="timeline-item">
+                <div className="timeline-dot" />
+                <div className="timeline-content">
+                  <h4>Junior Data Analyst</h4>
+                  <p className="timeline-org">Industrial Design and Animations</p>
+                  <span className="timeline-date">Sep 2025 – Oct 2025</span>
+                  <ul className="timeline-details">
+                    <li>Reduced data inconsistencies by ~30% across 10,000+ records by cleaning and standardizing datasets with Pandas</li>
+                    <li>Built 3+ interactive Power BI dashboards tracking production output, quality metrics, and project timelines</li>
+                    <li>Created data visualizations in Google Colab (Matplotlib/Seaborn) to communicate insights to stakeholders</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Education & Certs Column */}
+            <div className="timeline-column">
+              <h3 className="timeline-header">
+                <GraduationCap size={20} style={{ color: 'var(--accent-secondary)' }} />
+                Education
+              </h3>
+              <div className="timeline-item">
+                <div className="timeline-dot" />
+                <div className="timeline-content">
+                  <h4>B.Tech, Artificial Intelligence & Data Science</h4>
+                  <p className="timeline-org">DMI College of Engineering, Chennai</p>
+                  <span className="timeline-date">2022 – 2026</span>
+                </div>
+              </div>
+              <div className="timeline-item">
+                <div className="timeline-dot" />
+                <div className="timeline-content">
+                  <h4>Higher Secondary (HSC) & SSLC</h4>
+                  <p className="timeline-org">Ebenezer Matriculation Higher Secondary School, Chennai</p>
+                  <span className="timeline-date">HSC: 71.2% (2021) | SSLC: 90% (2019)</span>
+                </div>
+              </div>
+
+              <h3 className="timeline-header mt-8">
+                <Award size={20} style={{ color: 'var(--accent-secondary)' }} />
+                Certifications
+              </h3>
+              <div className="timeline-item">
+                <div className="timeline-dot" />
+                <div className="timeline-content">
+                  <ul className="timeline-details certs-list">
+                    <li>Data Analysis & Visualization (Power BI)</li>
+                    <li>Python Programming Certification — Kodacy</li>
+                    <li>DevOps Technology Course (1 Month)</li>
+                    <li>Java Programming Workshop (1 Month)</li>
+                    <li>Blockchain Technology Course (1 Month)</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Certifications Section */}
+      <section id="certifications" className="certifications-section">
+        <div className="container">
+          <h2 className="section-title">Certifications</h2>
+          <p className="section-subtitle">Professional certifications and training programs I have completed</p>
+
+          <div className="certs-gallery">
+            {[
+              {
+                img: cert3,
+                title: 'Certificate of Internship — Robotics',
+                issuer: 'Kodacy × SPACE',
+                date: 'February 27, 2024',
+                color: '#f59e0b',
+                type: 'Internship'
+              },
+              {
+                img: cert1,
+                title: 'Certificate of Training — DevOps',
+                issuer: 'TATTI × DMI College of Engineering',
+                date: 'May 12 – 17, 2025',
+                color: '#6366f1',
+                type: 'Certified'
+              },
+              {
+                img: cert2,
+                title: 'Certificate of Participation — Blockchain',
+                issuer: 'HCLTech CareerShaper × CareerCraft Academy',
+                date: 'Apr 23 – 29, 2025',
+                color: '#06b6d4',
+                type: 'Certified'
+              },
+              {
+                img: cert5,
+                title: 'Certificate of Completion — JavaScript',
+                issuer: 'Kodacy',
+                date: 'April 20, 2024',
+                color: '#10b981',
+                type: 'Certified'
+              },
+              {
+                img: cert4,
+                title: 'Certificate of Completion — Python',
+                issuer: 'Kodacy',
+                date: 'May 29, 2026',
+                color: '#8b5cf6',
+                type: 'Certified'
+              }
+            ].map((cert, i) => (
+              <div key={i} className="cert-card" onClick={() => setLightboxImg(cert.img)}>
+                <div className="cert-info">
+                  <div className="cert-badge" style={{ background: `${cert.color}22`, border: `1px solid ${cert.color}55`, color: cert.color }}>
+                    <Award size={13} />
+                    {cert.type}
+                  </div>
+                  <h3 className="cert-title">{cert.title}</h3>
+                  <p className="cert-issuer">{cert.issuer}</p>
+                  <span className="cert-date">{cert.date}</span>
+                  <span className="cert-tap-hint">
+                    <ZoomIn size={12} /> Tap to view certificate
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Lightbox */}
+      {lightboxImg && (
+        <div className="lightbox-overlay" onClick={() => setLightboxImg(null)}>
+          <button className="lightbox-close" onClick={() => setLightboxImg(null)}><X size={24} /></button>
+          <div className="lightbox-content" onClick={e => e.stopPropagation()}>
+            <img src={lightboxImg} alt="Certificate" className="lightbox-img" />
+          </div>
+        </div>
+      )}
 
       {/* Projects Section */}
       <section id="projects" className="projects-section">
         <div className="container">
           <h2 className="section-title">Featured Projects</h2>
+          <p className="section-subtitle">Real-world applications and intelligent models built to solve practical challenges</p>
 
           <div className="projects-grid">
-
             {/* Project 1: Resort Booking */}
             <div className="project-card">
               <div className="project-layout">
 
-                {/* Image Section */}
-                <div className="project-image">
-                  <img
-                    src={projectImg}
-                    alt="Resort Booking Platform"
-                    className="project-img"
-                  />
-                </div>
 
-                {/* Content Section */}
                 <div className="project-content">
                   <h3 className="project-title">
-                    A Responsive Booking Website For Resorts
+                    Grand Resort Booking Platform
                   </h3>
                   <p className="project-description">
                     A full-stack room booking platform for Chennai Grand Residency resort in Kodaikanal.
-                    Features real-time data handling, smooth UI/UX, and an integrated  telegram chatbot assistant
+                    Features real-time data handling, smooth UI/UX, and an integrated Telegram chatbot assistant
                     for enhanced customer interaction to book rooms and streamlined reservations.
                   </p>
 
-                  {/* Tech Stack */}
                   <div className="tech-stack">
                     {['HTML', 'CSS', 'JavaScript', 'React', 'Vite'].map((tech) => (
                       <span key={tech} className="tech-tag">{tech}</span>
                     ))}
                   </div>
 
-                  {/* Links */}
                   <div className="project-links">
                     <a
                       href="https://chennai-grands.vercel.app/"
@@ -257,44 +441,9 @@ const Portfolio = () => {
                       rel="noopener noreferrer"
                       className="project-link primary"
                     >
-                      <ExternalLink size={16} />
+                      <ExternalLink size={14} />
                       Live Demo
                     </a>
-
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Project 2: Footwear E-Commerce */}
-            <div className="project-card">
-              <div className="project-layout">
-                <div className="project-image">
-                  <img
-                    src={projectImg2}
-                    alt="Footwear e-commerce website"
-                    className="project-img"
-                  />
-                </div>
-                <div className="project-content">
-                  <h3 className="project-title">Footwear E-Commerce Website</h3>
-                  <p className="project-description">
-                    A modern footwear e-commerce website with product listing, cart system, and responsive design.
-                    Built using React, Node.js. This model uses the telegram chatbot to make store the datas of the users and deployed on Vercel.
-                  </p>
-
-                  <div className="tech-stack">
-                    {['React', 'Node.js', 'CSS', 'MongoDB', 'Vercel'].map((tech) => (
-                      <span key={tech} className="tech-tag">{tech}</span>
-                    ))}
-                  </div>
-
-                  <div className="project-links">
-                    <a href="https://zam-zam-enterprice-5i5h.vercel.app/" target="_blank" rel="noopener noreferrer" className="project-link primary">
-                      <ExternalLink size={16} />
-                      Live Demo
-                    </a>
-
                   </div>
                 </div>
               </div>
@@ -303,39 +452,11 @@ const Portfolio = () => {
             {/* Project 3: Sentiment Analysis App */}
             <div className="project-card">
               <div className="project-layout">
-                <div className="project-image">
-                  <img
-                    src={projectImg3}
-                    alt="Resort Booking Platform"
-                    className="project-img"
-                  />
-                </div>
+
                 <div className="project-content">
-                  <h3 className="project-title">Sentiment Analysis App</h3>
+                  <h3 className="project-title">Sentiment Analysis Platform</h3>
                   <p className="project-description">
-                    A machine learning-powered web application that classifies movie reviews as positive or negative, built using TensorFlow, Flask, and a React frontend for smooth and responsive user interaction.
-
-                    🚀 Key Features
-
-                    *Deep Learning Model (TensorFlow):
-                    Trained on a sentiment analysis dataset to understand and classify movie reviews with high accuracy.
-
-                    *Accuracy Evaluation:
-                    The app implements various machine learning algorithms and calculates accuracy metrics to evaluate model performance on the dataset.
-
-                    *Custom Dataset Upload:
-                    Users can upload their own dataset to retrain or test the model with new data for flexible experimentation.
-
-                    Three Modes:
-
-                    🗣️ Interactive Mode:
-                    Users can directly enter a movie review, and the system will analyze it using the trained model and database to predict whether the sentiment is positive or negative.
-
-                    🧪 Demo Mode:
-                    Uses a preloaded demo dataset to showcase the model's sentiment predictions and provide a summary of overall sentiments in the dataset.
-
-                    ⚡ Quick Analysis Mode:
-                    Allows users to provide a direct dataset path for instant analysis without manual upload or setup.
+                    A machine learning-powered web application that classifies movie reviews as positive or negative. Built using TensorFlow, Flask, and React. It supports live text inputs, preloaded datasets for quick evaluation, and custom CSV uploads to evaluate new dataset accuracies.
                   </p>
 
                   <div className="tech-stack">
@@ -343,32 +464,22 @@ const Portfolio = () => {
                       <span key={tech} className="tech-tag">{tech}</span>
                     ))}
                   </div>
-
-                  <div className="project-links">
-
-
-                  </div>
                 </div>
               </div>
             </div>
+
             {/* Project 4: Islamic Chatbot */}
             <div className="project-card">
               <div className="project-layout">
-                <div className="project-image">
-                  <img
-                    src={projectImg5}
-                    alt="Islamic Chatbot"
-                    className="project-img"
-                  />
-                </div>
+
                 <div className="project-content">
-                  <h3 className="project-title">Islamic Chatbot</h3>
+                  <h3 className="project-title">Qur'an & Hadith Search Assistant</h3>
                   <p className="project-description">
-                    This project is a search engine–based model designed to help users explore and understand the Qur’an and Hadith. It allows users to ask questions and receive relevant verses and Hadith references as precise answers. The system features an intuitive interface with a bookmarking option, enabling users to save and revisit their favorite verses or references for future study.
+                    A search engine-based model designed to help users explore text references. Enables asking questions and outputs relevant chapters and lines with exact details. It features a bookmarking feature allowing users to pin favorite citations.
                   </p>
 
                   <div className="tech-stack">
-                    {['Python', 'NLP', 'React', 'datasets'].map((tech) => (
+                    {['Python', 'NLP', 'React', 'Datasets'].map((tech) => (
                       <span key={tech} className="tech-tag">{tech}</span>
                     ))}
                   </div>
@@ -380,44 +491,33 @@ const Portfolio = () => {
                       rel="noopener noreferrer"
                       className="project-link primary"
                     >
-                      <ExternalLink size={16} />
+                      <ExternalLink size={14} />
                       Live Demo
                     </a>
-
                   </div>
                 </div>
               </div>
             </div>
+
             {/* Project 5: Drowsiness Detector */}
             <div className="project-card">
               <div className="project-layout">
 
-                {/* Image Section */}
-                <div className="project-image">
-                  <img
-                    src={projectImg6}
-                    alt="Drowsiness Detector"
-                    className="project-img"
-                  />
-                </div>
 
-                {/* Content Section */}
                 <div className="project-content">
                   <h3 className="project-title">
-                    Drowsiness Detector
+                    Real-Time Drowsiness Detector
                   </h3>
                   <p className="project-description">
-                    A real-time drowsiness detection web app built using React and Vite that monitors facial and eye movements through the webcam.The system detects signs of fatigue such as prolonged eye closure and alerts the user instantly.Designed for safety assistance, it runs efficiently in the browser with a fast and responsive UI.
+                    A real-time drowsiness detection web app built using React and Vite that monitors facial and eye movements through the webcam. The system detects signs of fatigue such as prolonged eye closure and alerts the user instantly, running client-side.
                   </p>
 
-                  {/* Tech Stack */}
                   <div className="tech-stack">
-                    {['HTML', 'CSS', 'JavaScript', 'React', 'Vite'].map((tech) => (
+                    {['React', 'Vite', 'JavaScript', 'Webcam API'].map((tech) => (
                       <span key={tech} className="tech-tag">{tech}</span>
                     ))}
                   </div>
 
-                  {/* Links */}
                   <div className="project-links">
                     <a
                       href="https://drowsiness-detection-phi.vercel.app"
@@ -425,61 +525,102 @@ const Portfolio = () => {
                       rel="noopener noreferrer"
                       className="project-link primary"
                     >
-                      <ExternalLink size={16} />
+                      <ExternalLink size={14} />
                       Live Demo
                     </a>
-
                   </div>
                 </div>
               </div>
             </div>
 
+            {/* Project 6: Trendlytics (CSV Analyser & Visualizer) */}
+            <div className="project-card">
+              <div className="project-layout">
 
+
+                <div className="project-content">
+                  <h3 className="project-title">
+                    Trendlytics - CSV Analyser & Visualizer
+                  </h3>
+                  <p className="project-description">
+                    An elegant, browser-based data analytics platform designed to convert raw CSV files into interactive visual dashboards. Drag-and-drop any dataset to instantly compute descriptive statistics, filter records, and render rich charts (line, bar, scatter) for immediate insight extraction.
+                  </p>
+
+                  <div className="tech-stack">
+                    {['React', 'Vite', 'PapaParse', 'Recharts', 'Tailwind CSS'].map((tech) => (
+                      <span key={tech} className="tech-tag">{tech}</span>
+                    ))}
+                  </div>
+
+                  <div className="project-links">
+                    <a
+                      href="https://trendlytics-roan.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-link primary"
+                    >
+                      <ExternalLink size={14} />
+                      Live Demo
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+
         </div>
       </section>
-
-
-
-      {/* About Section */}
-
 
       {/* Contact Section */}
       <section id="contact" className="contact-section">
         <div className="container">
-          <div className="contact-content">
-            <h2 className="section-title">Let's Connect</h2>
-            <p className="contact-description">
-              Ready to collaborate or discuss exciting opportunities? I'd like to hear from you!
-            </p>
+          <h2 className="section-title">Let's Connect</h2>
+          <p className="contact-description">
+            Interested in collaboration or custom ML developments? Feel free to reach out through any channel!
+          </p>
 
-            <div className="contact-links">
-              <a
-                href="mailto:jaseemahamed2004@gmail.com"
-                className="contact-link primary"
-              >
+          <div className="contact-grid">
+            <a href="https://wa.me/918428742491" target="_blank" rel="noopener noreferrer" className="contact-card-link">
+              <div className="contact-icon-wrapper">
+                <MessageCircle size={20} />
+              </div>
+              <span className="contact-title">WhatsApp</span>
+              <span className="contact-value">+91 8428742491</span>
+            </a>
+
+            <a href="mailto:jaseemahamed2004@gmail.com" className="contact-card-link">
+              <div className="contact-icon-wrapper">
                 <Mail size={20} />
-                Email Me
-              </a>
-              <a
-                href="https://github.com/jaaseemahamed"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-link secondary"
-              >
+              </div>
+              <span className="contact-title">Email</span>
+              <span className="contact-value">jaseemahamed2004@gmail.com</span>
+            </a>
+
+            <a
+              href="https://github.com/jaaseemahamed"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-card-link"
+            >
+              <div className="contact-icon-wrapper">
                 <Github size={20} />
-                GitHub
-              </a>
-              <a
-                href="https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-link secondary"
-              >
+              </div>
+              <span className="contact-title">GitHub</span>
+              <span className="contact-value">github.com/jaaseemahamed</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/jaaseem-ahamed"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-card-link"
+            >
+              <div className="contact-icon-wrapper">
                 <Linkedin size={20} />
-                LinkedIn
-              </a>
-            </div>
+              </div>
+              <span className="contact-title">LinkedIn</span>
+              <span className="contact-value">JAASEEM AHAMED.M.Y</span>
+            </a>
           </div>
         </div>
       </section>
@@ -488,773 +629,10 @@ const Portfolio = () => {
       <footer className="footer">
         <div className="container">
           <div className="footer-content">
-            <p>© {new Date().getFullYear()} Jaaseem Ahamed. Crafted with passion and code.</p>
+            <p>© {new Date().getFullYear()} Jaaseem Ahamed. Designed & coded for performance.</p>
           </div>
         </div>
       </footer>
-      <style>{`
-        * {
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-        }
-
-        body {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-          line-height: 1.6;
-        }
-
-        html {
-          scroll-behavior: smooth;
-        }
-
-        .portfolio {
-          min-height: 100vh;
-          background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
-          color: white;
-          position: relative;
-          overflow-x: hidden;
-        }
-
-        .bg-particles {
-          position: fixed;
-          inset: 0;
-          overflow: hidden;
-          pointer-events: none;
-          z-index: 0;
-        }
-
-        .particle {
-          position: absolute;
-          border-radius: 50%;
-          filter: blur(50px);
-        }
-
-        .particle-1 {
-          width: 384px;
-          height: 384px;
-          background: rgba(59, 130, 246, 0.1);
-          transition: all 0.3s ease-out;
-          animation: pulse 2s infinite;
-        }
-
-        .particle-2 {
-          top: 25%;
-          left: 25%;
-          width: 256px;
-          height: 256px;
-          background: rgba(147, 51, 234, 0.05);
-          animation: bounce 3s infinite;
-        }
-
-        .particle-3 {
-          bottom: 25%;
-          right: 25%;
-          width: 320px;
-          height: 320px;
-          background: rgba(236, 72, 153, 0.05);
-          animation: pulse 4s infinite;
-        }
-
-        .navbar {
-          position: fixed;
-          top: 0;
-          width: 100%;
-          z-index: 50;
-          background: rgba(15, 23, 42, 0.8);
-          backdrop-filter: blur(16px);
-          border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-        }
-
-        .nav-container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 0 24px;
-        }
-
-        .nav-content {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 16px 0;
-        }
-
-        .logo {
-          font-size: 24px;
-          font-weight: bold;
-          background: linear-gradient(45deg, #60a5fa, #a855f7);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-        }
-
-        .desktop-nav {
-          display: flex;
-          gap: 32px;
-        }
-
-        .nav-link {
-          background: none;
-          border: none;
-          color: white;
-          font-size: 16px;
-          cursor: pointer;
-          padding: 8px 0;
-          border-bottom: 2px solid transparent;
-          transition: all 0.3s ease;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-          color: #60a5fa;
-          border-bottom-color: #60a5fa;
-        }
-
-        .mobile-menu-btn {
-          display: none;
-          background: none;
-          border: none;
-          color: white;
-          cursor: pointer;
-        }
-
-        .mobile-menu {
-          background: rgba(15, 23, 42, 0.95);
-          backdrop-filter: blur(16px);
-          border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-        }
-
-        .mobile-nav-links {
-          padding: 16px 24px;
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-        }
-
-        .mobile-nav-link {
-          background: none;
-          border: none;
-          color: white;
-          font-size: 16px;
-          cursor: pointer;
-          text-align: left;
-          padding: 8px 0;
-          transition: color 0.3s ease;
-        }
-
-        .mobile-nav-link:hover {
-          color: #60a5fa;
-        }
-
-        @media (max-width: 768px) {
-          .desktop-nav {
-            display: none;
-          }
-          
-          .mobile-menu-btn {
-            display: block;
-          }
-        }
-
-        .container {
-          max-width: 1200px;
-          margin: 0 auto;
-          padding: 0 24px;
-        }
-
-        /* Add these styles to your existing CSS */
-
-.hero-section {
-  padding: 120px 0 80px;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-
-.hero-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 48px;
-  align-items: center;
-  width: 100%;
-}
-
-@media (min-width: 1024px) {
-  .hero-layout {
-    grid-template-columns: 350px 1fr;
-    gap: 64px;
-  }
-}
-
-.hero-profile-left {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding-top: 0; 
-}
-
-.profile-image-container {
-  position: relative;
-}
-
-.profile-ring-large {
-  width: 320px;
-  height: 400px;
-  border-radius: 16px;
-  background: linear-gradient(45deg, #3b82f6, #8b5cf6, #ec4899);
-  background-size: 200% 200%;
-  padding: 4px;
-  box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
-  animation: gradientFlow 5s ease infinite;
-}
-
-@keyframes gradientFlow {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.profile-inner-large {
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  background: #0f172a;
-  padding: 6px;
-  overflow: hidden;
-}
-
-.profile-photo {
-  width: 100%;
-  height: 100%;
-  border-radius: 8px;
-  object-fit: cover;
-  display: block;
-}
-
-.hero-content {
-  text-align: center;
-  max-width: 800px;
-}
-
-@media (min-width: 1024px) {
-  .hero-content {
-    text-align: left;
-  }
-}
-
-@media (max-width: 768px) {
-  .profile-ring-large {
-    width: 260px;
-    height: 320px;
-  }
-
-  .hero-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-content {
-    text-align: center;
-  }
-}
-
-.hero-content {
-  text-align: center;
-  max-width: 800px;
-}
-
-.profile-container {
-  margin-bottom: 32px;
-}
-
-.profile-ring {
-  width: 128px;
-  height: 128px;
-  margin: 0 auto 32px;
-  border-radius: 50%;
-  background: linear-gradient(45deg, #3b82f6, #8b5cf6);
-  padding: 4px;
-  animation: spin 8s linear infinite;
-}
-
-.profile-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #0f172a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.profile-text {
-  font-size: 36px;
-  font-weight: bold;
-}
-
-.hero-title {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-.greeting {
-  font-size: clamp(24px, 4vw, 32px);
-  font-weight: 500;
-  color: #94a3b8;
-  animation: slideDown 0.8s ease-out;
-}
-
-.name {
-  font-size: clamp(32px, 6vw, 64px); /* Reduced max size to prevent wrapping */
-  font-weight: 800;
-  white-space: nowrap; /* Force single line */
-          font-weight: 800;
-          line-height: 1.1;
-          background: linear-gradient(to right, #60a5fa, #a855f7, #ec4899);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          animation: slideUp 0.8s ease-out;
-          filter: drop-shadow(0 0 2em rgba(168, 85, 247, 0.2));
-        }
-
-        @keyframes slideDown {
-          from { opacity: 0; transform: translateY(-20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes slideUp {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-
-        .role-badges {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: flex-start;
-          gap: 16px;
-          margin-bottom: 32px;
-        }
-
-        .role-badge {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          padding: 12px 16px;
-          border-radius: 50px;
-          background: rgba(30, 41, 59, 0.5);
-          backdrop-filter: blur(8px);
-          border: 1px solid rgba(148, 163, 184, 0.2);
-          transition: all 0.3s ease;
-          font-size: 18px;
-        }
-
-        .role-badge:hover {
-          transform: scale(1.05);
-          border-color: rgba(59, 130, 246, 0.5);
-        }
-
-        .role-badge svg {
-          color: #60a5fa;
-        }
-
-        .hero-description {
-          font-size: 20px;
-          color: #cbd5e1;
-          margin-bottom: 48px;
-          max-width: 600px;
-          margin-left: auto;
-          margin-right: auto;
-          line-height: 1.7;
-        }
-
-        .hero-actions {
-          display: flex;
-          justify-content: center;
-          gap: 24px;
-        }
-
-        .cta-button {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          padding: 16px 32px;
-          background: linear-gradient(45deg, #2563eb, #7c3aed);
-          border: none;
-          border-radius: 50px;
-          color: white;
-          font-size: 18px;
-          font-weight: 600;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
-        }
-
-        .cta-button:hover {
-          transform: scale(1.05);
-          box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
-          background: linear-gradient(45deg, #1d4ed8, #6d28d9);
-        }
-
-        .scroll-indicator {
-          position: absolute;
-          bottom: 32px;
-          left: 50%;
-          transform: translateX(-50%);
-          animation: bounce 2s infinite;
-          color: #94a3b8;
-        }
-
-        .section-title {
-          font-size: clamp(36px, 6vw, 60px);
-          font-weight: bold;
-          text-align: center;
-          margin-bottom: 64px;
-          background: linear-gradient(45deg, #60a5fa, #a855f7);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-        }
-
-        .projects-section {
-          padding: 80px 0;
-          position: relative;
-          z-index: 1;
-        }
-
-        .projects-grid {
-          display: flex;
-          flex-direction: column;
-          gap: 32px;
-        }
-
-        .project-card {
-          background: rgba(30, 41, 59, 0.5);
-          backdrop-filter: blur(8px);
-          border-radius: 16px;
-          overflow: hidden;
-          border: 1px solid rgba(148, 163, 184, 0.2);
-          transition: all 0.5s ease;
-        }
-
-        .project-card:hover {
-          transform: scale(1.02);
-          border-color: rgba(59, 130, 246, 0.5);
-          box-shadow: 0 25px 50px rgba(59, 130, 246, 0.1);
-        }
-
-        .project-layout {
-          display: flex;
-          flex-direction: column;
-        }
-
-        @media (min-width: 768px) {
-          .project-layout {
-            flex-direction: row;  
-          }
-        }
-       .project-img {
-        width: 100%;              /* make it scale inside the card */
-        max-width: 400px;         /* prevent it from being too wide */
-        height: auto;             /* keep aspect ratio */
-        border-radius: 12px;      /* rounded corners */
-        object-fit: cover;        /* nicely crop/fit image */
-        display: block;
-        margin: 0 auto 1rem auto; /* center with some space below */
-}
-
-
-        .project-placeholder {
-          width: 100%;
-          height: 256px;
-          background: linear-gradient(135deg, #2563eb, #7c3aed);
-          border-radius: 12px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          color: white;
-          position: relative;
-          overflow: hidden;
-        }
-
-        .project-placeholder::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: rgba(0, 0, 0, 0.2);
-        }
-
-        .project-placeholder svg,
-        .project-placeholder h3 {
-          position: relative;
-          z-index: 1;
-        }
-
-        .project-placeholder h3 {
-          margin-top: 16px;
-          font-size: 20px;
-          font-weight: bold;
-        }
-
-        .project-content {
-          flex: 1;
-          padding: 32px;
-        }
-
-        .project-title {
-          font-size: 24px;
-          font-weight: bold;
-          margin-bottom: 16px;
-          transition: color 0.3s ease;
-        }
-
-        .project-card:hover .project-title {
-          color: #60a5fa;
-        }
-
-        .project-description {
-          color: #cbd5e1;
-          margin-bottom: 24px;
-          line-height: 1.7;
-        }
-
-        .tech-stack {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-          margin-bottom: 24px;
-        }
-
-        .tech-tag {
-          padding: 6px 12px;
-          font-size: 14px;
-          background: rgba(51, 65, 85, 0.5);
-          border-radius: 20px;
-          color: #60a5fa;
-          border: 1px solid rgba(100, 116, 139, 0.3);
-        }
-
-        .project-links {
-          display: flex;
-          gap: 16px;
-        }
-
-        .project-link {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          padding: 12px 24px;
-          border-radius: 8px;
-          text-decoration: none;
-          font-weight: 600;
-          transition: all 0.3s ease;
-        }
-
-        .project-link.primary {
-          background: #2563eb;
-          color: white;
-        }
-
-        .project-link.primary:hover {
-          background: #1d4ed8;
-        }
-
-        .project-link.secondary {
-          border: 1px solid #64748b;
-          color: white;
-        }
-
-        .project-link.secondary:hover {
-          border-color: #475569;
-          background: rgba(71, 85, 105, 0.1);
-        }
-
-        .about-section {
-          padding: 80px 0;
-          position: relative;
-          z-index: 1;
-        }
-
-        .about-grid {
-          display: grid;
-          gap: 48px;
-          align-items: center;
-        }
-
-        @media (min-width: 768px) {
-          .about-grid {
-            grid-template-columns: 1fr 1fr;
-          }
-        }
-
-        .about-content {
-          display: flex;
-          flex-direction: column;
-          gap: 24px;
-        }
-
-        .about-text {
-          font-size: 18px;
-          color: #cbd5e1;
-          line-height: 1.7;
-        }
-
-        .skills-card {
-          background: rgba(30, 41, 59, 0.5);
-          backdrop-filter: blur(8px);
-          border-radius: 16px;
-          padding: 32px;
-          border: 1px solid rgba(148, 163, 184, 0.2);
-        }
-
-        .skills-title {
-          font-size: 24px;
-          font-weight: bold;
-          margin-bottom: 24px;
-          color: #60a5fa;
-        }
-
-        .skills-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 16px;
-        }
-
-        .skill-item {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-
-        .skill-dot {
-          width: 12px;
-          height: 12px;
-          background: linear-gradient(45deg, #60a5fa, #a855f7);
-          border-radius: 50%;
-        }
-
-        .skill-item span {
-          color: #cbd5e1;
-        }
-
-        .contact-section {
-          padding: 80px 0;
-          position: relative;
-          z-index: 1;
-        }
-
-        .contact-content {
-          max-width: 600px;
-          margin: 0 auto;
-          text-align: center;
-        }
-
-        .contact-description {
-          font-size: 20px;
-          color: #cbd5e1;
-          margin-bottom: 48px;
-        }
-
-        .contact-links {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 24px;
-        }
-
-        .contact-link {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 16px 32px;
-          border-radius: 50px;
-          text-decoration: none;
-          font-weight: 600;
-          transition: all 0.3s ease;
-        }
-
-        .contact-link.primary {
-          background: linear-gradient(45deg, #2563eb, #7c3aed);
-          color: white;
-          box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
-        }
-
-        .contact-link.primary:hover {
-         background: linear-gradient(45deg, #2563eb, #7c3aed);
-          transform: scale(1.05);
-          box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
-        }
-
-        .contact-link.secondary {
-         background: linear-gradient(45deg, #2563eb, #7c3aed);
-          border: 1px solid #64748b;
-          color: white;
-        }
-
-        .contact-link.secondary:hover {
-          border-color: #475569;
-          transform: scale(1.05);
-        }
-
-        .footer {
-          padding: 32px 0;
-          border-top: 1px solid rgba(148, 163, 184, 0.2);
-          background: rgba(15, 23, 42, 0.5);
-          backdrop-filter: blur(8px);
-        }
-
-        .footer-content {
-          text-align: center;
-          color: #94a3b8;
-        }
-
-        @keyframes spin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-
-        @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.8; }
-        }
-
-        @keyframes bounce {
-          0%, 20%, 53%, 80%, 100% { transform: translateY(0); }
-          40%, 43% { transform: translateY(-20px); }
-          70% { transform: translateY(-10px); }
-          90% { transform: translateY(-4px); }
-        }
-
-        @media (max-width: 768px) {
-          .role-badges {
-            flex-direction: column;
-            align-items: center;
-          }
-          
-          .hero-actions {
-            flex-direction: column;
-            align-items: center;
-          }
-          
-          .project-links {
-            flex-direction: column;
-          }
-          
-          .contact-links {
-            flex-direction: column;
-            align-items: center;
-          }
-          
-          .skills-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-      `}</style>
-
     </div>
   );
 };
