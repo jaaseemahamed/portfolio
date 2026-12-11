@@ -1,8 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Github, Linkedin, Mail, ExternalLink, Code, ChevronDown, Menu, X, Star, Zap, Database, Brain } from 'lucide-react';
-import projectImg from "./assets/resort.png";
-import projectImg2 from "./assets/footwear site.png";
-import projectImg3 from "./assets/sentiment.png"; 
 import profilePhoto from "./assets/jaaseem.jpg";
 
 const Portfolio = () => {
@@ -16,7 +13,7 @@ const Portfolio = () => {
     };
 
     const handleScroll = () => {
-      const sections = ['hero', 'projects', 'about', 'contact'];
+      const sections = ['hero', 'projects', 'experience', 'about', 'contact'];
       const scrollPosition = window.scrollY + 100;
 
       sections.forEach(section => {
@@ -68,10 +65,10 @@ const Portfolio = () => {
       <nav className="navbar">
         <div className="nav-container">
           <div className="nav-content">
-            <div className="logo"> M.Y.JAASEEM AHAMED</div>
+            <div className="logo">M.Y. Jaaseem Ahamed</div>
             
             <div className="nav-links desktop-nav">
-              {['hero', 'projects', 'about', 'contact'].map((item) => (
+              {['hero', 'projects', 'experience', 'about', 'contact'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
@@ -95,7 +92,7 @@ const Portfolio = () => {
         {isMenuOpen && (
           <div className="mobile-menu">
             <div className="mobile-nav-links">
-              {['hero', 'projects', 'about', 'contact'].map((item) => (
+              {['hero', 'projects', 'experience', 'about', 'contact'].map((item) => (
                 <button
                   key={item}
                   onClick={() => scrollToSection(item)}
@@ -132,7 +129,8 @@ const Portfolio = () => {
             {/* Right Content */}
             <div className="hero-content">
               <h1 className="hero-title">
-                Hi, I'm JAASEEM AHAMED.M.Y
+                <span className="hero-greeting">Hi, I'm</span>
+                <span className="hero-name">Jaaseem Ahamed M.Y.</span>
               </h1>
               
               <div className="role-badges">
@@ -183,17 +181,6 @@ const Portfolio = () => {
       {/* Project 1: Resort Booking */}
       <div className="project-card">
         <div className="project-layout">
-
-          {/* Image Section */}
-          <div className="project-image">
-            <img 
-              src={projectImg} 
-              alt="Resort Booking Platform" 
-              className="project-img"
-            />
-          </div>
-
-          {/* Content Section */}
           <div className="project-content">
             <h3 className="project-title">
               A Responsive Booking Website For Resorts
@@ -222,15 +209,6 @@ const Portfolio = () => {
                 <ExternalLink size={16} />
                 Live Demo
               </a>
-              <a
-                href="https://github.com/jaaseemahamed/chennai-grands"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-link secondary"
-              >
-                <Code size={16} />
-                Source Code
-              </a>
             </div>
           </div>
         </div>
@@ -239,13 +217,6 @@ const Portfolio = () => {
       {/* Project 2: Footwear E-Commerce */}
       <div className="project-card">
         <div className="project-layout">
-           <div className="project-image">
-            <img 
-              src={projectImg2} 
-              alt="Footwear e-commerce website" 
-              className="project-img"
-            />
-          </div>
           <div className="project-content">
             <h3 className="project-title">Footwear E-Commerce Website</h3>
             <p className="project-description">
@@ -264,10 +235,6 @@ const Portfolio = () => {
                 <ExternalLink size={16} />
                 Live Demo
               </a>
-              <a href="https://github.com/jaaseemahamed/zam-zam-enterprices" target="_blank" rel="noopener noreferrer" className="project-link secondary">
-                <Code size={16} />
-                Source Code
-              </a>
             </div>
           </div>
         </div>
@@ -276,13 +243,6 @@ const Portfolio = () => {
       {/* Project 3: Sentiment Analysis App */}
       <div className="project-card">
         <div className="project-layout">
-           <div className="project-image">
-            <img 
-              src={projectImg3} 
-              alt="Resort Booking Platform" 
-              className="project-img"
-            />
-          </div>
           <div className="project-content">
             <h3 className="project-title">Sentiment Analysis App</h3>
             <p className="project-description">
@@ -316,14 +276,6 @@ Allows users to provide a direct dataset path for instant analysis without manua
                 <span key={tech} className="tech-tag">{tech}</span>
               ))}
             </div>
-
-            <div className="project-links">
-             
-              <a href="https://github.com/jaaseemahamed/movie_review_model" target="_blank" rel="noopener noreferrer" className="project-link secondary">
-                <Code size={16} />
-                Source Code
-              </a>
-            </div>
           </div>
         </div>
       </div>
@@ -332,7 +284,43 @@ Allows users to provide a direct dataset path for instant analysis without manua
   </div>
 </section>
 
+      {/* Experience Section */}
+      <section id="experience" className="experience-section">
+        <div className="container">
+          <h2 className="section-title">Work Experience</h2>
 
+          <div className="experience-grid">
+            <article className="experience-card">
+              <div className="experience-header">
+                <div>
+                  <h3 className="experience-role">Software Developer Intern</h3>
+                  <p className="experience-company">Nalla Tech Solutions</p>
+                </div>
+                <span className="experience-duration">1 Month</span>
+              </div>
+              <ul className="experience-list">
+                <li>Contributed to both frontend and backend development across web application tasks.</li>
+                <li>Built and styled responsive pages for desktop, tablet, and mobile screen sizes.</li>
+                <li>Worked across user interfaces and backend functionality throughout the full-stack development workflow.</li>
+              </ul>
+            </article>
+
+            <article className="experience-card">
+              <div className="experience-header">
+                <div>
+                  <h3 className="experience-role">Junior Data Analyst</h3>
+                  <p className="experience-company">Industrial Design and Animations</p>
+                </div>
+                <span className="experience-duration">Sep 2025 - Oct 2025</span>
+              </div>
+              <ul className="experience-list">
+                <li>Cleaned and standardized 10,000+ records using Pandas, reducing data inconsistencies by approximately 30%.</li>
+                <li>Created 3+ interactive Power BI dashboards and visualizations to communicate operational insights.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
 
       {/* About Section */}
       <section id="about" className="about-section">
@@ -437,8 +425,8 @@ Allows users to provide a direct dataset path for instant analysis without manua
 
         .portfolio {
           min-height: 100vh;
-          background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
-          color: white;
+          background: #0b1220;
+          color: #f1f5f9;
           position: relative;
           overflow-x: hidden;
         }
@@ -460,7 +448,7 @@ Allows users to provide a direct dataset path for instant analysis without manua
         .particle-1 {
           width: 384px;
           height: 384px;
-          background: rgba(59, 130, 246, 0.1);
+          background: rgba(116, 151, 184, 0.06);
           transition: all 0.3s ease-out;
           animation: pulse 2s infinite;
         }
@@ -470,7 +458,7 @@ Allows users to provide a direct dataset path for instant analysis without manua
           left: 25%;
           width: 256px;
           height: 256px;
-          background: rgba(147, 51, 234, 0.05);
+          background: rgba(116, 151, 184, 0.035);
           animation: bounce 3s infinite;
         }
 
@@ -479,7 +467,7 @@ Allows users to provide a direct dataset path for instant analysis without manua
           right: 25%;
           width: 320px;
           height: 320px;
-          background: rgba(236, 72, 153, 0.05);
+          background: rgba(116, 151, 184, 0.035);
           animation: pulse 4s infinite;
         }
 
@@ -488,9 +476,9 @@ Allows users to provide a direct dataset path for instant analysis without manua
           top: 0;
           width: 100%;
           z-index: 50;
-          background: rgba(15, 23, 42, 0.8);
+          background: rgba(11, 18, 32, 0.94);
           backdrop-filter: blur(16px);
-          border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+          border-bottom: 1px solid rgba(148, 163, 184, 0.16);
         }
 
         .nav-container {
@@ -507,12 +495,11 @@ Allows users to provide a direct dataset path for instant analysis without manua
         }
 
         .logo {
-          font-size: 24px;
-          font-weight: bold;
-          background: linear-gradient(45deg, #60a5fa, #a855f7);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
+          font-size: 20px;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+          font-family: Georgia, 'Times New Roman', serif;
+          color: #a9c5df;
         }
 
         .desktop-nav {
@@ -533,8 +520,8 @@ Allows users to provide a direct dataset path for instant analysis without manua
 
         .nav-link:hover,
         .nav-link.active {
-          color: #60a5fa;
-          border-bottom-color: #60a5fa;
+          color: #a9c5df;
+          border-bottom-color: #7899b8;
         }
 
         .mobile-menu-btn {
@@ -546,7 +533,7 @@ Allows users to provide a direct dataset path for instant analysis without manua
         }
 
         .mobile-menu {
-          background: rgba(15, 23, 42, 0.95);
+          background: rgba(11, 18, 32, 0.98);
           backdrop-filter: blur(16px);
           border-bottom: 1px solid rgba(148, 163, 184, 0.1);
         }
@@ -570,7 +557,7 @@ Allows users to provide a direct dataset path for instant analysis without manua
         }
 
         .mobile-nav-link:hover {
-          color: #60a5fa;
+          color: #a9c5df;
         }
 
         @media (max-width: 768px) {
@@ -592,10 +579,10 @@ Allows users to provide a direct dataset path for instant analysis without manua
         /* Add these styles to your existing CSS */
 
 .hero-section {
-  padding: 120px 0 80px;
-  min-height: 100vh;
+  padding: 96px 0 48px;
+  min-height: calc(100vh - 72px);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   position: relative;
   z-index: 1;
 }
@@ -606,6 +593,7 @@ Allows users to provide a direct dataset path for instant analysis without manua
   gap: 48px;
   align-items: center;
   width: 100%;
+  margin-top: 24px;
 }
 
 @media (min-width: 1024px) {
@@ -619,7 +607,8 @@ Allows users to provide a direct dataset path for instant analysis without manua
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: 40px;
+  padding-top: 0;
+  transform: translateY(-20px);
 }
 
 .profile-image-container {
@@ -630,16 +619,16 @@ Allows users to provide a direct dataset path for instant analysis without manua
   width: 320px;
   height: 400px;
   border-radius: 16px;
-  background: linear-gradient(45deg, #3b82f6, #8b5cf6, #ec4899);
+  background: #7899b8;
   padding: 4px;
-  box-shadow: 0 20px 60px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
 }
 
 .profile-inner-large {
   width: 100%;
   height: 100%;
   border-radius: 12px;
-  background: #0f172a;
+  background: #111c2b;
   padding: 6px;
   overflow: hidden;
 }
@@ -691,7 +680,7 @@ Allows users to provide a direct dataset path for instant analysis without manua
           height: 128px;
           margin: 0 auto 32px;
           border-radius: 50%;
-          background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+          background: #7899b8;
           padding: 4px;
           animation: spin 8s linear infinite;
         }
@@ -700,7 +689,7 @@ Allows users to provide a direct dataset path for instant analysis without manua
           width: 100%;
           height: 100%;
           border-radius: 50%;
-          background: #0f172a;
+          background: #111c2b;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -712,14 +701,27 @@ Allows users to provide a direct dataset path for instant analysis without manua
         }
 
         .hero-title {
-          font-size: clamp(48px, 8vw, 96px);
-          font-weight: bold;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          font-weight: 700;
+          line-height: 1.08;
           margin-bottom: 24px;
-          background: linear-gradient(45deg, #60a5fa, #a855f7, #ec4899);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          animation: pulse 3s infinite;
+        }
+
+        .hero-greeting {
+          font-size: clamp(42px, 5vw, 64px);
+          font-family: Georgia, 'Times New Roman', serif;
+          color: #e4edf5;
+        }
+
+        .hero-name {
+          font-size: clamp(26px, 4.2vw, 58px);
+          font-family: Georgia, 'Times New Roman', serif;
+          font-weight: 700;
+          letter-spacing: 1px;
+          white-space: nowrap;
+          color: #e4edf5;
         }
 
         .role-badges {
@@ -736,25 +738,25 @@ Allows users to provide a direct dataset path for instant analysis without manua
           gap: 8px;
           padding: 12px 16px;
           border-radius: 50px;
-          background: rgba(30, 41, 59, 0.5);
+          background: rgba(20, 32, 47, 0.88);
           backdrop-filter: blur(8px);
-          border: 1px solid rgba(148, 163, 184, 0.2);
+          border: 1px solid rgba(148, 163, 184, 0.22);
           transition: all 0.3s ease;
           font-size: 18px;
         }
 
         .role-badge:hover {
           transform: scale(1.05);
-          border-color: rgba(59, 130, 246, 0.5);
+          border-color: rgba(137, 172, 204, 0.55);
         }
 
         .role-badge svg {
-          color: #60a5fa;
+          color: #a9c5df;
         }
 
         .hero-description {
           font-size: 20px;
-          color: #cbd5e1;
+          color: #d7e0ea;
           margin-bottom: 48px;
           max-width: 600px;
           margin-left: auto;
@@ -773,7 +775,7 @@ Allows users to provide a direct dataset path for instant analysis without manua
           align-items: center;
           gap: 8px;
           padding: 16px 32px;
-          background: linear-gradient(45deg, #2563eb, #7c3aed);
+          background: #365d7e;
           border: none;
           border-radius: 50px;
           color: white;
@@ -781,13 +783,13 @@ Allows users to provide a direct dataset path for instant analysis without manua
           font-weight: 600;
           cursor: pointer;
           transition: all 0.3s ease;
-          box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
         }
 
         .cta-button:hover {
           transform: scale(1.05);
-          box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
-          background: linear-gradient(45deg, #1d4ed8, #6d28d9);
+          box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+          background: #426d91;
         }
 
         .scroll-indicator {
@@ -796,7 +798,7 @@ Allows users to provide a direct dataset path for instant analysis without manua
           left: 50%;
           transform: translateX(-50%);
           animation: bounce 2s infinite;
-          color: #94a3b8;
+          color: #aebdcb;
         }
 
         .section-title {
@@ -804,10 +806,7 @@ Allows users to provide a direct dataset path for instant analysis without manua
           font-weight: bold;
           text-align: center;
           margin-bottom: 64px;
-          background: linear-gradient(45deg, #60a5fa, #a855f7);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
+          color: #a9c5df;
         }
 
         .projects-section {
@@ -823,45 +822,35 @@ Allows users to provide a direct dataset path for instant analysis without manua
         }
 
         .project-card {
-          background: rgba(30, 41, 59, 0.5);
+          background: rgba(20, 32, 47, 0.88);
           backdrop-filter: blur(8px);
           border-radius: 16px;
           overflow: hidden;
-          border: 1px solid rgba(148, 163, 184, 0.2);
+          border: 1px solid rgba(148, 163, 184, 0.22);
           transition: all 0.5s ease;
         }
 
         .project-card:hover {
           transform: scale(1.02);
-          border-color: rgba(59, 130, 246, 0.5);
-          box-shadow: 0 25px 50px rgba(59, 130, 246, 0.1);
+          border-color: rgba(137, 172, 204, 0.55);
+          box-shadow: 0 18px 36px rgba(0, 0, 0, 0.2);
         }
 
         .project-layout {
-          display: flex;
-          flex-direction: column;
+          display: block;
         }
 
         @media (min-width: 768px) {
           .project-layout {
-            flex-direction: row;  
+            display: block;
           }
         }
-       .project-img {
-        width: 100%;              /* make it scale inside the card */
-        max-width: 400px;         /* prevent it from being too wide */
-        height: auto;             /* keep aspect ratio */
-        border-radius: 12px;      /* rounded corners */
-        object-fit: cover;        /* nicely crop/fit image */
-        display: block;
-        margin: 0 auto 1rem auto; /* center with some space below */
-}
 
 
         .project-placeholder {
           width: 100%;
           height: 256px;
-          background: linear-gradient(135deg, #2563eb, #7c3aed);
+          background: #365d7e;
           border-radius: 12px;
           display: flex;
           flex-direction: column;
@@ -904,11 +893,11 @@ Allows users to provide a direct dataset path for instant analysis without manua
         }
 
         .project-card:hover .project-title {
-          color: #60a5fa;
+          color: #a9c5df;
         }
 
         .project-description {
-          color: #cbd5e1;
+          color: #d7e0ea;
           margin-bottom: 24px;
           line-height: 1.7;
         }
@@ -923,9 +912,9 @@ Allows users to provide a direct dataset path for instant analysis without manua
         .tech-tag {
           padding: 6px 12px;
           font-size: 14px;
-          background: rgba(51, 65, 85, 0.5);
+          background: rgba(37, 52, 68, 0.8);
           border-radius: 20px;
-          color: #60a5fa;
+          color: #b6cee3;
           border: 1px solid rgba(100, 116, 139, 0.3);
         }
 
@@ -946,22 +935,88 @@ Allows users to provide a direct dataset path for instant analysis without manua
         }
 
         .project-link.primary {
-          background: #2563eb;
+          background: #365d7e;
           color: white;
         }
 
         .project-link.primary:hover {
-          background: #1d4ed8;
+          background: #426d91;
         }
 
         .project-link.secondary {
-          border: 1px solid #64748b;
-          color: white;
+          border: 1px solid #71869b;
+          color: #e6edf4;
         }
 
         .project-link.secondary:hover {
-          border-color: #475569;
-          background: rgba(71, 85, 105, 0.1);
+          border-color: #91a5b8;
+          background: rgba(113, 134, 155, 0.12);
+        }
+
+        .experience-section {
+          padding: 80px 0;
+          position: relative;
+          z-index: 1;
+        }
+
+        .experience-grid {
+          display: grid;
+          gap: 24px;
+        }
+
+        .experience-card {
+          background: rgba(20, 32, 47, 0.88);
+          backdrop-filter: blur(8px);
+          border-radius: 16px;
+          padding: 32px;
+          border: 1px solid rgba(148, 163, 184, 0.22);
+          transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .experience-card:hover {
+          transform: translateY(-4px);
+          border-color: rgba(137, 172, 204, 0.55);
+        }
+
+        .experience-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 16px;
+          margin-bottom: 20px;
+        }
+
+        .experience-role {
+          color: #a9c5df;
+          font-size: 22px;
+          margin: 0 0 6px;
+        }
+
+        .experience-company {
+          color: #e6edf4;
+          margin: 0;
+          font-weight: 600;
+        }
+
+        .experience-duration {
+          flex-shrink: 0;
+          color: #d7e0ea;
+          background: rgba(37, 52, 68, 0.8);
+          border: 1px solid rgba(125, 145, 164, 0.42);
+          border-radius: 20px;
+          padding: 6px 12px;
+          font-size: 13px;
+        }
+
+        .experience-list {
+          margin: 0;
+          padding-left: 20px;
+          color: #d7e0ea;
+          line-height: 1.7;
+        }
+
+        .experience-list li + li {
+          margin-top: 8px;
         }
 
         .about-section {
@@ -990,23 +1045,23 @@ Allows users to provide a direct dataset path for instant analysis without manua
 
         .about-text {
           font-size: 18px;
-          color: #cbd5e1;
+          color: #d7e0ea;
           line-height: 1.7;
         }
 
         .skills-card {
-          background: rgba(30, 41, 59, 0.5);
+          background: rgba(20, 32, 47, 0.88);
           backdrop-filter: blur(8px);
           border-radius: 16px;
           padding: 32px;
-          border: 1px solid rgba(148, 163, 184, 0.2);
+          border: 1px solid rgba(148, 163, 184, 0.22);
         }
 
         .skills-title {
           font-size: 24px;
           font-weight: bold;
           margin-bottom: 24px;
-          color: #60a5fa;
+          color: #a9c5df;
         }
 
         .skills-grid {
@@ -1024,12 +1079,12 @@ Allows users to provide a direct dataset path for instant analysis without manua
         .skill-dot {
           width: 12px;
           height: 12px;
-          background: linear-gradient(45deg, #60a5fa, #a855f7);
+          background: #8ba9c4;
           border-radius: 50%;
         }
 
         .skill-item span {
-          color: #cbd5e1;
+          color: #d7e0ea;
         }
 
         .contact-section {
@@ -1046,7 +1101,7 @@ Allows users to provide a direct dataset path for instant analysis without manua
 
         .contact-description {
           font-size: 20px;
-          color: #cbd5e1;
+          color: #d7e0ea;
           margin-bottom: 48px;
         }
 
@@ -1069,38 +1124,38 @@ Allows users to provide a direct dataset path for instant analysis without manua
         }
 
         .contact-link.primary {
-          background: linear-gradient(45deg, #2563eb, #7c3aed);
+          background: #365d7e;
           color: white;
-          box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
         }
 
         .contact-link.primary:hover {
-         background: linear-gradient(45deg, #2563eb, #7c3aed);
+         background: #426d91;
           transform: scale(1.05);
-          box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
+          box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
         }
 
         .contact-link.secondary {
-         background: linear-gradient(45deg, #2563eb, #7c3aed);
-          border: 1px solid #64748b;
-          color: white;
+         background: #365d7e;
+          border: 1px solid #71869b;
+          color: #f1f5f9;
         }
 
         .contact-link.secondary:hover {
-          border-color: #475569;
+          border-color: #91a5b8;
           transform: scale(1.05);
         }
 
         .footer {
           padding: 32px 0;
           border-top: 1px solid rgba(148, 163, 184, 0.2);
-          background: rgba(15, 23, 42, 0.5);
+          background: rgba(11, 18, 32, 0.9);
           backdrop-filter: blur(8px);
         }
 
         .footer-content {
           text-align: center;
-          color: #94a3b8;
+          color: #b8c5d2;
         }
 
         @keyframes spin {
