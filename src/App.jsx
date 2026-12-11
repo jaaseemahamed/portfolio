@@ -101,6 +101,7 @@ const Portfolio = () => {
           <div className="nav-content">
             <div className="logo" onClick={() => scrollToSection('hero')}>
               <span className="logo-dot"></span>
+              <span>M.Y. Jaaseem Ahamed</span>
             </div>
 
             <div className="nav-links desktop-nav">
@@ -174,7 +175,7 @@ const Portfolio = () => {
             {/* Right Content */}
             <div className="hero-content">
               <span className="greeting">Hi, I'm</span>
-              <h1 className="name">JAASEEM AHAMED.M.Y</h1>
+              <h1 className="name">Jaaseem Ahamed M.Y.</h1>
 
               <div className="role-badges">
                 {[
@@ -269,6 +270,19 @@ const Portfolio = () => {
                 <Briefcase size={20} style={{ color: 'var(--accent-secondary)' }} />
                 Work Experience
               </h3>
+              <div className="timeline-item">
+                <div className="timeline-dot" />
+                <div className="timeline-content">
+                  <h4>Software Developer Intern</h4>
+                  <p className="timeline-org">Nalla Tech Solutions</p>
+                  <span className="timeline-date">1 Month</span>
+                  <ul className="timeline-details">
+                    <li>Contributed to frontend and backend development across web application tasks</li>
+                    <li>Built and styled responsive pages for desktop, tablet, and mobile screen sizes</li>
+                    <li>Worked across user interfaces and backend functionality throughout the full-stack development workflow</li>
+                  </ul>
+                </div>
+              </div>
               <div className="timeline-item">
                 <div className="timeline-dot" />
                 <div className="timeline-content">
