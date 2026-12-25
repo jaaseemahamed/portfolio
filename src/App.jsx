@@ -155,15 +155,15 @@ const Portfolio = () => {
                 <div className="profile-ring-large">
                   <div className="profile-inner-large" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'visible' }}>
                     <img
-                      src="/ai-chip-profile.png"
-                      alt="AI Chip Profile"
-                      className="profile-chip-img"
+                      src="/profile-photo.png"
+                      alt="Jaaseem Ahamed profile"
+                      className="profile-photo"
                       style={{
                         width: '100%',
                         height: '100%',
-                        objectFit: 'contain',
-                        borderRadius: '0',
-                        filter: 'brightness(1.1) saturate(1.2)',
+                        objectFit: 'cover',
+                        objectPosition: 'center 35%',
+                        borderRadius: '14px',
                         display: 'block',
                       }}
                     />
